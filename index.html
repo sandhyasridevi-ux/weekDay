@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Special Gift ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        color: #333;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    /* HEART SHOWER */
+    .falling-heart {
+        position: fixed;
+        top: -20px;
+        font-size: 20px;
+        color: #ff4d6d;
+        animation: fall linear forwards;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+
+    .container {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        max-width: 500px;
+        width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        animation: fadeIn 1s ease;
+    }
+
+    h1, h2 {
+        color: #ff4d6d;
+    }
+
+    button {
+        background: #ff4d6d;
+        border: none;
+        padding: 12px 22px;
+        margin: 8px;
+        color: white;
+        font-size: 16px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #e63950;
+        transform: scale(1.05);
+    }
+
+    .section {
+        display: none;
+    }
+
+    ul {
+        text-align: left;
+        padding-left: 20px;
+    }
+
+    .heart {
+        font-size: 50px;
+        margin-bottom: 10px;
+    }
+    .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.gallery img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- WELCOME PAGE -->
+    <div class="card" id="welcome">
+        <div class="heart">❤️</div>
+        <h1>Hey Siva!</h1>
+        <p>
+            I made something special just for you  
+            because you mean the world to me.
+        </p>
+        <button onclick="openGift()">Open Your Gift 🎁</button>
+    </div>
+
+    <!-- MAIN MENU -->
+    <div class="card section" id="menu">
+        <h1>❤️ Choose an envelope</h1>
+        <p>I made something special just for you.</p>
+
+        <button onclick="openSection('memories')">🎁 Our Memories</button>
+        <button onclick="openSection('letter')">💌 Love Letter</button>
+        <button onclick="openSection('reasons')">🌹 Why I Love You</button>
+        <button onclick="openSection('date')">🍿 Date Night?</button>
+    </div>
+
+    <!-- MEMORIES -->
+    <div class="card section" id="memories">
+        <h2>Our Best Moments 📸</h2>
+        <p>Every moment with you is special ❤️</p>
+        <div class="gallery">
+        <img src="https://media.istockphoto.com/id/536615329/photo/love-sunset.jpg?s=612x612&w=0&k=20&c=_LUhSd41Q_FaMePm_kUZWQm4ZFHQiK47ltiuI5-czyQ=" alt="Memory 1">
+        <img src="https://img.freepik.com/free-photo/side-view-partners-holding-hands_23-2149523772.jpg?semt=ais_hybrid&w=740&q=80" alt="Memory 2">
+        <img src="https://res.cloudinary.com/worldpackers/image/upload/c_fill,f_auto,h_500,q_auto,w_1024/v1/guides/article_cover/mlev4ob8jhsmgmdq9cqn?_a=BACAGSGT" alt="Memory 3">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYxzfGNJmMAlL0ZwDVn9K0AJixQnafwBdbBQ&s" alt="Memory 4">
+        <img src="https://media.istockphoto.com/id/1062126602/photo/honeymoon-travel-silhouete-of-couple-in-love-on-the-beach.jpg?s=612x612&w=0&k=20&c=h4CvQdq2HmFJ6J2nc0uVJMEEf4GKiIKOktB0In7kL-Q=" alt="Memory 5">
+        <img src="https://thumb.photo-ac.com/58/58018388e9116040553849a1f751e7da_t.jpeg" alt="Memory 6">
+    </div>
+        <button onclick="goBack()">⬅ Back</button>
+    </div>
+
+    <!-- LETTER -->
+    <div class="card section" id="letter">
+        <h2>My Letter 💌</h2>
+        <p>
+            Dear Love,<br><br>
+            You are the reason behind my smile.<br>
+            Thank you for being you and making my life beautiful ❤️
+        </p>
+        <button onclick="goBack()">⬅ Back</button>
+    </div>
+
+    <!-- REASONS -->
+    <div class="card section" id="reasons">
+        <h2>Why I Love You 🌹</h2>
+        <ul>
+            <li>Your smile</li>
+            <li>Your kindness</li>
+            <li>The way you care</li>
+            <li>You make everything better</li>
+        </ul>
+        <button onclick="goBack()">⬅ Back</button>
+    </div>
+
+    <!-- DATE -->
+    <div class="card section" id="date">
+        <h2>Date Night? 🍿❤️</h2>
+        <p>I have a plan for us...</p>
+        <p>Shall we go out together for a date?</p>
+        <button onclick="yesClicked()">YES 😍</button>
+        <button onclick="goBack()">⬅ Back</button>
+    </div>
+
+</div>
+
+<script>
+    /* HEART SHOWER LOGIC */
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "falling-heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }, 300);
+
+    function openGift() {
+        document.getElementById("welcome").style.display = "none";
+        document.getElementById("menu").style.display = "block";
+    }
+
+    function openSection(id) {
+        document.getElementById("menu").style.display = "none";
+        document.querySelectorAll(".section").forEach(sec => sec.style.display = "none");
+        document.getElementById(id).style.display = "block";
+    }
+
+    function goBack() {
+        document.querySelectorAll(".section").forEach(sec => sec.style.display = "none");
+        document.getElementById("menu").style.display = "block";
+    }
+
+    function yesClicked() {
+        alert("Yay! ❤️ Can't wait!");
+    }
+</script>
+
+</body>
+</html>
